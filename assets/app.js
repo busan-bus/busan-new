@@ -31,9 +31,14 @@ function paginateBriefs(briefs,query='',requestedPage=1,pageSize=20){
 }
 function render(){document.getElementById('app').innerHTML=header()+`<main class="wrap" id="main"><div class="intro"><div><div class="eyebrow">NEWS COLLECTION</div><h1>오늘의 시내버스 주요 뉴스</h1><p>전하고 싶은 소식을 한곳에 모았습니다.</p></div><div class="share-actions"><button class="share" id="share">카카오톡으로 공유 ↗</button><button id="copy">링크 복사</button></div></div>${DATA.demo?'<div class="demo">화면 미리보기 · 보내주신 인포크 페이지의 지난 기사로 구성했습니다. 날짜는 기존 공유일 기준입니다.</div>':''}<div class="news-tools"><span class="archive-note">최신 날짜부터 · 지난 기사도 이곳에서</span><label class="search"><span class="sr-only">지난 기사 검색</span><input type="search" id="search" placeholder="지난 기사 검색"></label></div><div id="news"></div><div id="pagination"></div><footer>기사 제목이나 사진을 누르면 원문으로 이동합니다.<br>공유하는 사이트 주소는 항상 같습니다.<span class="credit">공유사진: <a href="https://commons.wikimedia.org/wiki/File:Hyundai_Elec_City_Fuel_Cell_Busan_bus_copy.jpg" target="_blank" rel="noopener noreferrer">Nord794ub · Wikimedia Commons</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></span>${DATA.demo?'':`<div class="visitor-counter" style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px"><span>누적 조회 수</span><!-- hitwebcounter Code START -->
 <a href="https://www.hitwebcounter.com/" target="_blank" rel="noopener" title="www Stats">
-<img src="https://www.hitwebcounter.com/counter/counter.php?page=21528681&amp;style=0001&amp;nbdigits=6&amp;type=page" alt="www Stats" decoding="async" style="border:0;max-width:100%;height:auto;" />
+<img id="visitor-count-image" alt="누적 조회 수" decoding="async" style="border:0;max-width:100%;height:auto;" /><span id="visitor-count-unavailable" hidden style="font-size:13px;color:#52645f">조회 수 일시적으로 확인 불가</span>
 </a>
 <!-- hitwebcounter Code END --></div>`}</footer></main><dialog id="share-demo" aria-labelledby="share-demo-title"><div class="dialog-top"><strong id="share-demo-title">카카오톡 공유 화면 예시</strong><button id="close-share" aria-label="미리보기 닫기">×</button></div><p class="dialog-note">실제 카카오톡 화면은 게시 후 확인할 수 있습니다.</p><div class="kakao-card"><img src="${E(C.share_image_inline||new URL(C.share_image||'assets/busan-city-bus.jpg',root()).href)}" alt="부산 시내버스 공유 대표사진"><div><strong>${E(C.title)}</strong><p>${E(C.subtitle)}</p><small>게시 후 고정 사이트 주소 표시</small></div></div></dialog>`;
+ const visitorImage=document.getElementById('visitor-count-image');
+ if(visitorImage){
+  visitorImage.onerror=()=>{visitorImage.hidden=true;document.getElementById('visitor-count-unavailable').hidden=false;};
+  visitorImage.src='https://www.hitwebcounter.com/counter/counter.php?page=21528681&style=0001&nbdigits=6&type=page&_='+Date.now();
+ }
  let currentPage=new URL(location.href).searchParams.get('page')||1;
  const draw=(q,requested=currentPage)=>{
   const result=paginateBriefs(DATA.briefs,q,requested);currentPage=result.page;
